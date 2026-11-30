@@ -40,7 +40,8 @@
   "2026-11-25",
   "2026-11-26",
   "2026-11-27",
-  "2026-11-30"
+  "2026-11-30",
+  "2026-12-01"
  ],
  "interp": [
   "guide-2009-02-shutdown-allowance",
@@ -548,7 +549,8 @@
   "prec-seouladmin-2025guhap54295",
   "prec-seoulbukbu-2014gadan116285",
   "prec-seoulhigh-2017na2069008",
-  "prec-seoulnambu-2022gadan215177"
+  "prec-seoulnambu-2022gadan215177",
+  "prec-ulsan-2025godan2143"
  ],
  "data": [
   "grant|convert",

@@ -1269,7 +1269,9 @@ function rSearch(){
 let DEFER=null;
 const STANDALONE=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();DEFER=e;if(TAB==="summary")render();});
-window.addEventListener("appinstalled",()=>{DEFER=null;if(TAB==="summary")render();});
+window.addEventListener("appinstalled",()=>{DEFER=null;try{gtag("event","app_install");}catch(_){}if(TAB==="summary")render();});
+/* 설치 집계: 홈 화면 아이콘으로 실행된 경우 기기별 첫 실행(app_first_launch)과 매 실행(app_launch)을 기록한다. 아이폰은 설치 순간을 알 수 없어 첫 실행으로 설치를 센다. */
+if(STANDALONE){try{const ua=navigator.userAgent;const os=/iphone|ipad|ipod/i.test(ua)?"iOS":/android/i.test(ua)?"Android":/windows/i.test(ua)?"Windows":/mac os/i.test(ua)?"Mac":"기타";let first=false;try{first=!localStorage.getItem("appFirstLaunch");if(first)localStorage.setItem("appFirstLaunch",String(Date.now()));}catch(_){}if(first)gtag("event","app_first_launch",{os});if(!sessionStorage.getItem("appLaunch")){sessionStorage.setItem("appLaunch","1");gtag("event","app_launch",{os});}}catch(_){}}
 function installPanel(){if(STANDALONE)return"";
   let hid=null;try{hid=localStorage.getItem("instHide");}catch(_){}
   if(hid&&(Date.now()-(+hid))<14*864e5)return"";
@@ -1291,7 +1293,7 @@ function installPanel(){if(STANDALONE)return"";
   else{body=`<ol class="isteps"><li>크롬·엣지 주소창 오른쪽 <b>설치 아이콘</b></li><li><b>설치</b></li></ol><p class="isub">※ 아이콘이 없으면 점 세 개 메뉴, "저장 및 공유", "페이지를 앱으로 설치" 순서로 누르세요.</p>`;}
   return `<div class="instb">${head}${body}</div>`;}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-insthide]")){try{localStorage.setItem("instHide",String(Date.now()));}catch(_){}const el=document.querySelector(".instb");if(el)el.remove();}});
-document.addEventListener("click",e=>{if(e.target&&e.target.id==="btnInstall"&&DEFER){DEFER.prompt();DEFER.userChoice.finally(()=>{DEFER=null;render();});}});
+document.addEventListener("click",e=>{if(e.target&&e.target.id==="btnInstall"&&DEFER){DEFER.prompt();DEFER.userChoice.then(c=>{try{gtag("event","install_prompt",{outcome:c&&c.outcome||""});}catch(_){}}).finally(()=>{DEFER=null;render();});}});
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}
 /* ---------- 새 소식 알림(웹 푸시)과 배지 ----------
    알림을 켠 기기에는 노동뉴스 브리핑, 새 행정해석, 기준 수치·제도 변경이 올라올 때 알림이 간다(발송: tools/push_notify.py).

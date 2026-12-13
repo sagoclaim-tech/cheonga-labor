@@ -473,6 +473,8 @@ def build_news(bdir, out):
         t = re.sub(r'<link\s+rel="canonical"[^>]*>', "", t, flags=re.I)
         t = re.sub(r'<meta\s+property="og:url"[^>]*>', "", t, flags=re.I)
         t = re.sub(r"<a\b([^>]*)\bonclick=\"[^\"]*\"", r"<a\1", t)
+        # 카카오톡 채널 구독 안내 제거(2026.12. 채널 게시 중단). 노무수첩 배너(class에 app-note-banner)는 그대로 둔다.
+        t = re.sub(r'<div class="subscribe-cta">[\s\S]*?<div class="subscribe-note">[\s\S]*?</div>\s*</div>', "", t)
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": clip(f"노동뉴스 데일리 브리핑 {dot}: " + " · ".join(foc), 110),
               "description": desc, "datePublished": day, "inLanguage": "ko", "author": AUTHOR_LD,
               "publisher": {"@type": "Organization", "name": FIRM}, "mainEntityOfPage": url}

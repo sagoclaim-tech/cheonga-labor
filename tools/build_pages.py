@@ -284,7 +284,8 @@ def build_interp(items, out):
                "civil": "※ 국민신문고 민원 답변은 담당 부서의 의견으로, 개별 사실관계에 따라 달라질 수 있습니다.",
                "interp": "※ 행정해석은 행정기관의 법령 해석으로 법원을 기속하지 않으며, 이후 법령 개정이나 판례 변경으로 달라질 수 있습니다."}[k]
         basis = f"<p>관련 법령: {E(x['basis'])}</p>" if x.get("basis") else ""
-        srcp = src_html(x.get("src")) if ok(x.get("src")) else f'<p class="src">출처: {E(KNAME[k])}{(" " + E(no)) if no else ""} ({E(ymd_dot(x.get("date")))}). ※ 국가법령정보센터 미수록 자료로 {FIRM} 보관 원문을 옮겼습니다.</p>'
+        # srcnote: 판결문 원문 없이 보도 등으로 정리한 항목의 출처 문구(사무소 보관 원문 문구 대신 표시)
+        srcp = src_html(x.get("src")) if ok(x.get("src")) else f'<p class="src">출처: {E(x["srcnote"])}</p>' if x.get("srcnote") else f'<p class="src">출처: {E(KNAME[k])}{(" " + E(no)) if no else ""} ({E(ymd_dot(x.get("date")))}). ※ 국가법령정보센터 미수록 자료로 {FIRM} 보관 원문을 옮겼습니다.</p>'
         rel = [y for y in by_topic.get(x.get("topic") or "기타", []) if y["id"] != x["id"]][:6]
         rel_html = ""
         if rel:

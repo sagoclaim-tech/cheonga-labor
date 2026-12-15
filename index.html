@@ -1342,11 +1342,12 @@ document.addEventListener("click",e=>{if(!e.target.closest)return;
   if(!e.target.closest("[data-push]")||PBUSY||!PUSH_OK)return;
   PBUSY=true;PMSG="";const off=pushIsOn();pushRedraw();
   (off?pushOff():pushOn()).catch(()=>{PMSG="알림 설정을 마치지 못했습니다. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.";}).then(()=>{PBUSY=false;pushRedraw();if(PMSG)window.scrollTo(0,0);});});
-/* 켜 둔 기기: 구독 주소가 바뀌었거나 사라졌으면 다시 등록 */
+/* 켜 둔 기기: 구독 주소가 바뀌었거나 사라졌으면 다시 등록. 주소가 그대로여도 하루에 한 번은 구독 저장소에 다시 등록해
+   저장소에서 행이 빠진 경우(다른 기기에서 정리되는 등)에도 알림이 끊기지 않게 한다(같은 주소는 덮어쓰기라 중복되지 않음). */
 async function pushSync(){if(!PUSH_OK||pushPerm()!=="granted"||!store.get("pushEp",""))return;
   const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
   if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pushKey()});
-  if(sub.endpoint!==store.get("pushEp",""))await pushSave(sub);}
+  if(sub.endpoint!==store.get("pushEp","")||Date.now()-(+store.get("pushSaved",0))>864e5){await pushSave(sub);store.set("pushSaved",Date.now());}}
 /* 탭의 새 소식 점 */
 function tabDots(){const m=store.get("newTabs",{});document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("has-new",!!m[b.dataset.tab]&&b.dataset.tab!==TAB));}
 function tabSeen(t){const m=store.get("newTabs",{});if(m[t]){delete m[t];store.set("newTabs",m);}tabDots();}

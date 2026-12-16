@@ -176,7 +176,7 @@ def send(cfg, msgs):
         info = {"endpoint": s["endpoint"], "keys": {"p256dh": s["p256dh"], "auth": s["auth"]}}
         for m in msgs:
             try:
-                webpush(info, data=json.dumps(m, ensure_ascii=False), headers=vapid_auth(cfg, s["endpoint"]),
+                webpush(info, data=json.dumps(m, ensure_ascii=False), headers={**vapid_auth(cfg, s["endpoint"]), "Urgency": "high"},
                         ttl=86400, timeout=20)
                 ok += 1
             except WebPushException as e:

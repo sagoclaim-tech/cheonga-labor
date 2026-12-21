@@ -55,7 +55,8 @@
   "2026-12-16",
   "2026-12-17",
   "2026-12-18",
-  "2026-12-21"
+  "2026-12-21",
+  "2026-12-22"
  ],
  "interp": [
   "guide-2009-02-shutdown-allowance",
@@ -616,6 +617,7 @@
   "prec-sc-2025da214673",
   "prec-scourt-2016du60508",
   "prec-seouladmin-2025guhap54295",
+  "prec-seouladmin-2026-replacement-worker",
   "prec-seouladmin-2026guhap51509",
   "prec-seoulbukbu-2014gadan116285",
   "prec-seoulhigh-2017na2069008",

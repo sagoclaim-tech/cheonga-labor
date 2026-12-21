@@ -102,7 +102,7 @@
   function rInterp(I,lim){var it=(I.items||[]).slice().sort(function(a,b){return (a.date||"")<(b.date||"")?1:-1;}).slice(0,lim||5);
     return '<div class="nm-top"><span class="nm-asof">금전 관련 행정해석 최신순</span>'+appBtn("interp","행정해석 전체 앱에서 보기")+'</div>'+it.map(function(x){
       var k=x.kind==="civil"?"민원 답변":x.kind==="moleg"?"법제처 해석":"노동부 회시";
-      return '<div class="nm-item"><div class="nm-ih"><span class="nm-date">'+esc(x.date)+'</span><span class="nm-pill">'+k+'</span>'+(x.topic?'<span class="nm-pill">'+esc(x.topic)+'</span>':"")+'</div><div class="nm-t" style="margin-top:4px">'+esc(x.title)+'</div><div class="nm-note">'+esc(x.a||"")+'</div><div class="nm-note">'+esc(x.no||"")+srcA(x.src)+'</div></div>';}).join("");}
+      return '<div class="nm-item"><div class="nm-ih"><span class="nm-date">'+esc(x.datenote||x.date)+'</span><span class="nm-pill">'+k+'</span>'+(x.topic?'<span class="nm-pill">'+esc(x.topic)+'</span>':"")+'</div><div class="nm-t" style="margin-top:4px">'+esc(x.title)+'</div><div class="nm-note">'+esc(x.a||"")+'</div><div class="nm-note">'+esc(x.no||"")+srcA(x.src)+'</div></div>';}).join("");}
 
   function run(){var els=Array.prototype.filter.call(document.querySelectorAll(".nm-embed"),function(el){el.__nm=el.getAttribute("data-nm")||((el.className.match(/\bnm-(figures|changes|grants|calc|interp)\b/)||[])[1]);var l=(el.className.match(/\bnm-limit-(\d+)\b/)||[])[1];if(l)el.__lim=+l;return !!el.__nm;});if(!els.length)return;addCss();
     var needD=false,needI=false;Array.prototype.forEach.call(els,function(el){if(el.__nm==="interp")needI=true;else needD=true;el.innerHTML='<p class="nm-msg">청아 노무수첩 자료를 불러오는 중입니다.</p>';});

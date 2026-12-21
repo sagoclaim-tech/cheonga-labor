@@ -105,6 +105,11 @@ def ymd_dot(s):
     return f"{int(m.group(1))}. {int(m.group(2))}. {int(m.group(3))}." if m else s
 
 
+def item_date(x):
+    """항목의 표시 날짜. datenote: 선고일 등을 확인하지 못한 항목에 date 대신 보여 주는 문구(date는 정렬용)."""
+    return x.get("datenote") or ymd_dot(x.get("date"))
+
+
 def clip(s, n):
     s = re.sub(r"\s+", " ", str(s or "")).strip()
     return s if len(s) <= n else s[: n - 1].rstrip() + "…"
@@ -253,7 +258,9 @@ def build_interp(items, out):
         meta = [f'<li class="k">{E(KSHORT[k])}</li>']
         if no:
             meta.append(f"<li>{E(no)}</li>")
-        if x.get("date"):
+        if x.get("datenote"):
+            meta.append(f'<li>{E(x["datenote"])}</li>')
+        elif x.get("date"):
             meta.append(f'<li><time datetime="{E(x["date"])}">{E(ymd_dot(x["date"]))}</time></li>')
         meta.append(f"<li>{E(x.get('topic') or '기타')}</li>")
         qa = ""
@@ -285,15 +292,15 @@ def build_interp(items, out):
                "interp": "※ 행정해석은 행정기관의 법령 해석으로 법원을 기속하지 않으며, 이후 법령 개정이나 판례 변경으로 달라질 수 있습니다."}[k]
         basis = f"<p>관련 법령: {E(x['basis'])}</p>" if x.get("basis") else ""
         # srcnote: 판결문 원문 없이 보도 등으로 정리한 항목의 출처 문구(사무소 보관 원문 문구 대신 표시)
-        srcp = src_html(x.get("src")) if ok(x.get("src")) else f'<p class="src">출처: {E(x["srcnote"])}</p>' if x.get("srcnote") else f'<p class="src">출처: {E(KNAME[k])}{(" " + E(no)) if no else ""} ({E(ymd_dot(x.get("date")))}). ※ 국가법령정보센터 미수록 자료로 {FIRM} 보관 원문을 옮겼습니다.</p>'
+        srcp = src_html(x.get("src")) if ok(x.get("src")) else f'<p class="src">출처: {E(x["srcnote"])}</p>' if x.get("srcnote") else f'<p class="src">출처: {E(KNAME[k])}{(" " + E(no)) if no else ""} ({E(item_date(x))}). ※ 국가법령정보센터 미수록 자료로 {FIRM} 보관 원문을 옮겼습니다.</p>'
         rel = [y for y in by_topic.get(x.get("topic") or "기타", []) if y["id"] != x["id"]][:6]
         rel_html = ""
         if rel:
-            rel_html = '<div class="box"><h2>같은 분야 다른 해석</h2><ul class="list">' + "".join(f'<li><a href="{E(y["id"])}.html">{E(y["title"])}</a><small>{E(KSHORT[kind(y)])} {E(y.get("no") or "")} | {E(ymd_dot(y.get("date")))}</small></li>' for y in rel) + f'</ul><p class="note" style="margin-top:8px"><a href="index.html#t-{E(x.get("topic") or "기타")}">{E(x.get("topic") or "기타")} 분야 전체 보기</a></p></div>'
+            rel_html = '<div class="box"><h2>같은 분야 다른 해석</h2><ul class="list">' + "".join(f'<li><a href="{E(y["id"])}.html">{E(y["title"])}</a><small>{E(KSHORT[kind(y)])} {E(y.get("no") or "")} | {E(item_date(y))}</small></li>' for y in rel) + f'</ul><p class="note" style="margin-top:8px"><a href="index.html#t-{E(x.get("topic") or "기타")}">{E(x.get("topic") or "기타")} 분야 전체 보기</a></p></div>'
         body = (f'<article><h1>{E(x["title"])}</h1><ul class="meta">{"".join(meta)}</ul>{qa}{comment_box(x.get("comment"), up)}{orig}{notes}'
                 f'<div class="box">{basis}{srcp}<p class="note">{cav}</p></div></article>'
                 + cta(up, f"?i={x['id']}", "앱에서 이 해석 보기", TOPIC_CALC.get(x.get("topic"))) + rel_html)
-        desc = clip(f"{KNAME[k]} {no} ({ymd_dot(x.get('date'))}). " + (x.get("q") or "") + " " + (x.get("a") or ""), 160)
+        desc = clip(f"{KNAME[k]} {no} ({item_date(x)}). " + (x.get("q") or "") + " " + (x.get("a") or ""), 160)
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": clip(x["title"], 110), "description": desc, "inLanguage": "ko",
               "about": KNAME[k], "author": AUTHOR_LD, "publisher": {"@type": "Organization", "name": FIRM},
               "mainEntityOfPage": BASE + path}
@@ -303,7 +310,7 @@ def build_interp(items, out):
     # 목록
     topics = [t for t in TOPIC_ORDER if t in by_topic] + [t for t in by_topic if t not in TOPIC_ORDER]
     toc = '<div class="toc">' + "".join(f'<a href="#t-{E(t)}">{E(t)} {len(by_topic[t])}</a>' for t in topics) + "</div>"
-    secs = "".join(f'<div class="box" id="t-{E(t)}"><h2>{E(t)}</h2><ul class="list">' + "".join(f'<li><a href="{E(y["id"])}.html">{E(y["title"])}</a><small>{E(KSHORT[kind(y)])} {E(y.get("no") or "")} | {E(ymd_dot(y.get("date")))}</small></li>' for y in by_topic[t]) + "</ul></div>" for t in topics)
+    secs = "".join(f'<div class="box" id="t-{E(t)}"><h2>{E(t)}</h2><ul class="list">' + "".join(f'<li><a href="{E(y["id"])}.html">{E(y["title"])}</a><small>{E(KSHORT[kind(y)])} {E(y.get("no") or "")} | {E(item_date(y))}</small></li>' for y in by_topic[t]) + "</ul></div>" for t in topics)
     body = (f'<h1>노동 행정해석 모음</h1><p>임금, 퇴직금, 연차휴가, 근로시간, 최저임금, 실업급여, 모성보호, 산재보상, 사회보험, 대지급금, 고용지원금에 관한 고용노동부 질의회시, 법제처 법령해석, 판례, 국민신문고 민원 답변 {len(items)}건을 분야별로 정리했습니다. 각 항목은 질의와 회시 원문을 담고 있습니다.</p>'
             + toc + secs + cta("../", "#interp", "앱에서 행정해석 검색하기"))
     out["interp/index.html"] = page("interp/index.html", f"노동 행정해석 모음 {len(items)}건 (임금·퇴직금·연차·최저임금·실업급여) | {APP_NAME}",
@@ -611,7 +618,7 @@ def main():
     feed = sorted(feed, reverse=True)[:20]
     for x in iv["items"]:
         if x.get("added") and x["added"] >= lim90:
-            feed.append((x["added"], f"[{KSHORT[kind(x)]}] {x['title']}", BASE + f"interp/{x['id']}.html", f"{KNAME[kind(x)]} {x.get('no') or ''} ({ymd_dot(x.get('date'))}). {x.get('q') or ''}"))
+            feed.append((x["added"], f"[{KSHORT[kind(x)]}] {x['title']}", BASE + f"interp/{x['id']}.html", f"{KNAME[kind(x)]} {x.get('no') or ''} ({item_date(x)}). {x.get('q') or ''}"))
     feed.sort(reverse=True)
 
     def rfc(day):

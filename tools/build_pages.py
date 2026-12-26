@@ -244,6 +244,18 @@ def interp_title(x):
     return f"{x['title']} | {KNAME[kind(x)]} {x.get('no','')}".strip()
 
 
+def alias_pages(items):
+    """내용이 같아 하나로 합친 안건(same)의 예전 주소. 이미 공유된 링크가 끊기지 않게 남은 항목으로 넘긴다. 사이트맵·RSS에는 넣지 않는다."""
+    r = {}
+    for x in items:
+        for s in x.get("same") or []:
+            url = f"{BASE}interp/{x['id']}.html"
+            r[f"interp/{s['id']}.html"] = (f'<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><title>{E(interp_title(x))}</title>'
+                                           f'<link rel="canonical" href="{E(url)}"><meta http-equiv="refresh" content="0; url={E(x["id"])}.html"></head>'
+                                           f'<body><p>{E(s["no"])}은(는) 같은 내용의 해석과 합쳤습니다. <a href="{E(x["id"])}.html">{E(x["title"])}</a></p></body></html>\n')
+    return r
+
+
 def build_interp(items, out):
     by_topic = {}
     for x in items:
@@ -286,6 +298,8 @@ def build_interp(items, out):
         notes = ""
         if x.get("note"):
             notes = f'<div class="box"><p class="note">※ {E(x["note"])}</p></div>'
+        if x.get("same"):
+            notes = f'<div class="box"><p class="note">※ 같은 내용으로 회신된 안건: {E(", ".join(s["no"] for s in x["same"]))}</p></div>' + notes
         cav = {"moleg": "※ 법제처 법령해석은 행정부 내부의 법령해석으로 법원의 확정판결과 같은 기속력은 없으며, 해석 당시 법령을 대상으로 합니다.",
                "prec": "※ 판례는 해당 사건의 사실관계를 전제로 한 판단입니다.",
                "civil": "※ 국민신문고 민원 답변은 담당 부서의 의견으로, 개별 사실관계에 따라 달라질 수 있습니다.",
@@ -571,6 +585,10 @@ def main():
             f.write(content)
         new_state[path] = [hsh, TODAY]
         written += 1
+    alias = alias_pages(iv["items"])
+    for path, content in alias.items():
+        with open(os.path.join(ROOT, path), "w", encoding="utf-8") as f:
+            f.write(content)
     removed = 0
     for dname in OWNED_DIRS:
         dp = os.path.join(ROOT, dname)
@@ -580,7 +598,7 @@ def main():
             rel = f"{dname}/{fn}"
             if dname == "news" and not news_ok:
                 continue
-            if fn.endswith(".html") and rel not in out:
+            if fn.endswith(".html") and rel not in out and rel not in alias:
                 os.remove(os.path.join(dp, fn))
                 removed += 1
 

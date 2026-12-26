@@ -191,9 +191,44 @@ def check_data(d):
                 ERR.append(f"grants.{g.get('id')}: 허용되지 않은 출처 {v}")
 
 
+def shingles(x):
+    """질의·회답·이유 원문을 다섯 글자 조각으로 나눈다. 관계 법령은 다른 해석과도 겹치므로 뺀다."""
+    try:
+        t = "".join(o["t"] for o in x.get("orig") or [] if "법령" not in o["h"])
+    except (TypeError, KeyError):
+        return set()  # 형식 오류는 아래에서 따로 잡는다
+    t = re.sub(r"[\W_]+", "", t)
+    return {t[i:i + 5] for i in range(len(t) - 4)}
+
+
+def check_same(its):
+    """번호가 달라도 원문이 사실상 같은 항목(법제처가 같은 날 여러 안건에 같은 회신을 한 경우 등)을 막는다."""
+    ids = {x.get("id") for x in its}
+    seen = {}
+    for x in its:
+        for s in x.get("same") or []:
+            w = f"interp {x.get('id')}.same"
+            if not isinstance(s, dict) or not s.get("id") or not s.get("no") or not src_ok(s.get("src")):
+                ERR.append(f"{w}: id, no, src가 있는 객체여야 함")
+                continue
+            if s["id"] in ids:
+                ERR.append(f"{w}: {s['id']}가 별도 항목으로도 있음. 별도 항목을 지울 것")
+            if s["id"] in seen:
+                ERR.append(f"{w}: {s['id']}가 {seen[s['id']]}에도 있음")
+            seen[s["id"]] = x.get("id")
+    sh = [(x, shingles(x)) for x in its]
+    sh = [(x, s) for x, s in sh if len(s) >= 60]
+    for i, (x, a) in enumerate(sh):
+        for y, b in sh[i + 1:]:
+            if len(a & b) >= 0.9 * min(len(a), len(b)):
+                ERR.append(f"interp: {x['id']}({x.get('no')})와 {y['id']}({y.get('no')})의 원문이 같음. "
+                           "하나만 남기고 다른 안건은 남긴 항목의 same에 {id, no, src}로 넣을 것")
+
+
 def check_interp(j):
     its = j.get("items", [])
     ids = [x.get("id") for x in its]
+    check_same(its)
     if len(set(ids)) != len(ids):
         ERR.append("interp: id 중복")
     nos = [x.get("no") for x in its if x.get("no")]

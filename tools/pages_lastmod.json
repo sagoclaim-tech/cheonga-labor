@@ -4,8 +4,8 @@
   "2026-11-10"
  ],
  "changes.html": [
-  "7769d3dc9b347969",
-  "2026-12-30"
+  "8a5284d6cb1752c9",
+  "2026-12-31"
  ],
  "figures/care_full_pro.html": [
   "0ffe63e98d25312c",
@@ -24,28 +24,28 @@
   "2026-11-10"
  ],
  "figures/ei_sp_1.html": [
-  "8c4edd0624721874",
-  "2026-12-30"
+  "910fe2e750696a29",
+  "2026-12-31"
  ],
  "figures/ei_sp_2.html": [
-  "6e1aeb70ce9de93d",
-  "2026-12-30"
+  "c35b77e2f49942c3",
+  "2026-12-31"
  ],
  "figures/ei_sp_3.html": [
-  "fc0e40180e16aac6",
-  "2026-12-30"
+  "86f615c3e2bd2318",
+  "2026-12-31"
  ],
  "figures/ei_sp_4.html": [
-  "e901c51ac8691563",
-  "2026-12-30"
+  "9a7517c20070e617",
+  "2026-12-31"
  ],
  "figures/ei_ui_rate.html": [
-  "44ff5777e802c4e2",
-  "2026-12-30"
+  "107d4c7862297eed",
+  "2026-12-31"
  ],
  "figures/ei_ui_worker.html": [
-  "7228221e744c037f",
-  "2026-12-30"
+  "3376dead0d5c2556",
+  "2026-12-31"
  ],
  "figures/er_retention_cap.html": [
   "46a780f8774fa90f",
@@ -64,20 +64,20 @@
   "2026-11-10"
  ],
  "figures/hi_cap_lower.html": [
-  "8d6eafcb8bf572f4",
-  "2026-12-30"
+  "fc352649fcfcf032",
+  "2026-12-31"
  ],
  "figures/hi_cap_upper.html": [
-  "e571865839230117",
-  "2026-12-30"
+  "b2906e0ccd39e932",
+  "2026-12-31"
  ],
  "figures/hi_rate.html": [
-  "c1f2198364e4bca3",
-  "2026-12-30"
+  "8d37a9b10bfcd3e8",
+  "2026-12-31"
  ],
  "figures/ia_avg_rate.html": [
-  "c940f05507c6243c",
-  "2026-12-30"
+  "50e1f663dfb97c50",
+  "2026-12-31"
  ],
  "figures/ia_max.html": [
   "b73fd28c44a0e785",
@@ -88,20 +88,20 @@
   "2026-11-10"
  ],
  "figures/index.html": [
-  "4a57b1bc43aaa665",
-  "2026-12-30"
+  "1383db4a049b78c4",
+  "2026-12-31"
  ],
  "figures/it_meal_free.html": [
   "22d8f8c66dc812ab",
   "2026-11-10"
  ],
  "figures/ltc_rate.html": [
-  "0228298d767d7825",
-  "2026-12-30"
+  "14d0b2dad743fdaa",
+  "2026-12-31"
  ],
  "figures/mat_cap.html": [
-  "92fb792bd10bdbce",
-  "2026-11-10"
+  "bbf2769a1988314f",
+  "2026-12-31"
  ],
  "figures/min_wage_hourly.html": [
   "ac77a19c07373a93",
@@ -112,40 +112,40 @@
   "2026-11-10"
  ],
  "figures/np_lower.html": [
-  "06331d737784b0bc",
-  "2026-12-30"
+  "bd21f7c8da55b64d",
+  "2026-12-31"
  ],
  "figures/np_rate.html": [
-  "4a86d611e181d3d8",
-  "2026-12-30"
+  "39de6045a30bec08",
+  "2026-12-31"
  ],
  "figures/np_upper.html": [
-  "7210d1e34f9ce3b9",
-  "2026-12-30"
+  "ddcb52eae4fced13",
+  "2026-12-31"
  ],
  "figures/pl_cap_1.html": [
-  "2894b2a775efcad2",
-  "2026-11-10"
+  "10a5d020d813382b",
+  "2026-12-31"
  ],
  "figures/pl_cap_4.html": [
-  "3576af4893db25cd",
-  "2026-11-10"
+  "16218a4859a79999",
+  "2026-12-31"
  ],
  "figures/pl_cap_7.html": [
-  "5bc9a026d3b9cccd",
-  "2026-11-10"
+  "f639e57437325bcc",
+  "2026-12-31"
  ],
  "figures/spouse_leave_cap.html": [
-  "e57a64668ce027a4",
-  "2026-11-10"
+  "2c16ac74f5fc96a0",
+  "2026-12-31"
  ],
  "figures/ui_daily_max.html": [
-  "11b68cf83cef2df2",
-  "2026-11-10"
+  "56c6b4fde8a26eea",
+  "2026-12-31"
  ],
  "figures/ui_daily_min.html": [
-  "ade17ff5908f37a8",
-  "2026-11-10"
+  "e179df6f5eb10238",
+  "2026-12-31"
  ],
  "grants/convert.html": [
   "5045d47adf02db8a",
@@ -160,8 +160,8 @@
   "2026-11-10"
  ],
  "grants/durunuri.html": [
-  "d05d2e349aeb6f89",
-  "2026-12-09"
+  "50f364e51fb507ee",
+  "2026-12-31"
  ],
  "grants/ended.html": [
   "0067818a0863b03b",
@@ -172,8 +172,8 @@
   "2026-11-10"
  ],
  "grants/index.html": [
-  "8f27eec2549d94b9",
-  "2026-11-10"
+  "d60e6537405b6054",
+  "2026-12-31"
  ],
  "grants/older_cont.html": [
   "3481d1ce9b7ccbec",
@@ -2480,11 +2480,15 @@
   "2026-12-30"
  ],
  "news/2026-12-30.html": [
-  "5506e006f13ac37d",
-  "2026-12-30"
+  "caf9f3539befdf95",
+  "2026-12-31"
+ ],
+ "news/2026-12-31.html": [
+  "6fdb504e2d05c841",
+  "2026-12-31"
  ],
  "news/index.html": [
-  "d61c2db17e009bd3",
-  "2026-12-30"
+  "2f6eb0d54cb69a71",
+  "2026-12-31"
  ]
 }
